@@ -9,7 +9,7 @@ services:
     healthCheckPath: /
     autoDeployTrigger: commit
     envVars:
-      - fromGroups: microblog-secrets
+      - fromGroup: microblog-secrets
 
 envVarGroups:
   - name: microblog-secrets
