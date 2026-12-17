@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: microblog
+    runtime: python
+    plan: free
+    region: virginia
+    buildCommand: pip install -r requirements.txt && flask translate compile
+    startCommand: gunicorn microblog:app
+    healthCheckPath: /
+    autoDeployTrigger: commit
+    envVars:
+      - fromGroups: microblog-secrets
+
+envVarGroups:
+  - name: microblog-secrets
+    envVars:
+      - key: SECRET_KEY
+        generateValue: true
